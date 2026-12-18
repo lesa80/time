@@ -62,9 +62,11 @@ final class DialRenderer {
         firstLive = dynamic[0]
         lastLive = dynamic[dynamic.count - 1]
         hasSeconds = layers.contains { $0.spec.image.hasSuffix("/second.png") }
-        hasChronograph = Set(loadedLayers.filter { $0.spec.type == "Hand Res" }.map {
+        let handNames = Set(loadedLayers.filter { $0.spec.type == "Hand Res" }.map {
             URL(fileURLWithPath: $0.spec.image).deletingPathExtension().lastPathComponent
-        }).isSuperset(of: ["chrono-second", "chrono-minute", "chrono-hour"])
+        })
+        hasChronograph = handNames.isSuperset(of: ["chrono-second", "chrono-minute", "chrono-hour"]) ||
+            handNames.isSuperset(of: ["chrono-second", "chrono-60"])
     }
 
     // Both AppKit and offscreen bitmap contexts enter with a bottom-left origin.

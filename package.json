@@ -1,8 +1,8 @@
 {
   "name": "vremya-macos",
-  "version": "2.9.3",
+  "version": "2.10.0",
   "private": true,
-  "description": "Время — часы для рабочего стола macOS с 41 темой: Минимализм, Ракета и Легендарные модели",
+  "description": "Время — часы для рабочего стола macOS с 45 темами: Минимализм, Ракета, POLJOT и Легендарные модели",
   "type": "module",
   "scripts": {
     "build": "node scripts/build-macos.mjs",

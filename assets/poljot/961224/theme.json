@@ -1,0 +1,171 @@
+{
+  "name": "6S21.961224",
+  "hourCycle": 12,
+  "resolution": [
+    776,
+    1200
+  ],
+  "dialBounds": [
+    142,
+    357,
+    446,
+    446
+  ],
+  "dialShape": "circle",
+  "rasterResolution": [
+    2048,
+    2048
+  ],
+  "layers": [
+    {
+      "image": "assets/poljot/961224/bezel.png",
+      "type": "Single Res",
+      "position": [
+        0,
+        0
+      ],
+      "size": [
+        776,
+        1200
+      ]
+    },
+    {
+      "image": "assets/poljot/961224/dial.png",
+      "type": "Single Res",
+      "position": [
+        142,
+        357
+      ],
+      "size": [
+        446,
+        446
+      ]
+    },
+    {
+      "image": "assets/poljot/961224/date-atlas.png",
+      "type": "Text Res",
+      "position": [
+        471,
+        684
+      ],
+      "size": [
+        22,
+        22
+      ],
+      "field": "date",
+      "characters": "0123456789 SUMOTWEHFRA"
+    },
+    {
+      "image": "assets/poljot/961224/chrono-60.png",
+      "type": "Hand Res",
+      "size": [
+        24,
+        111
+      ],
+      "handResPosition": [
+        251,
+        580
+      ],
+      "rotatePoint": [
+        12,
+        56
+      ]
+    },
+    {
+      "image": "assets/poljot/961224/second.png",
+      "type": "Hand Res",
+      "size": [
+        24,
+        115
+      ],
+      "handResPosition": [
+        482,
+        580
+      ],
+      "rotatePoint": [
+        12,
+        60
+      ]
+    },
+    {
+      "image": "assets/poljot/961224/hour.png",
+      "type": "Hand Res",
+      "size": [
+        30,
+        191
+      ],
+      "handResPosition": [
+        365,
+        580
+      ],
+      "rotatePoint": [
+        15,
+        136
+      ]
+    },
+    {
+      "image": "assets/poljot/961224/minute.png",
+      "type": "Hand Res",
+      "size": [
+        30,
+        237
+      ],
+      "handResPosition": [
+        365,
+        580
+      ],
+      "rotatePoint": [
+        15,
+        182
+      ]
+    },
+    {
+      "image": "assets/poljot/961224/chrono-second.png",
+      "type": "Hand Res",
+      "size": [
+        24,
+        272
+      ],
+      "handResPosition": [
+        365,
+        580
+      ],
+      "rotatePoint": [
+        12,
+        217
+      ]
+    },
+    {
+      "image": "assets/poljot/961224/cap.png",
+      "type": "Single Res",
+      "position": [
+        352,
+        567
+      ],
+      "size": [
+        26,
+        26
+      ]
+    }
+  ],
+  "mechanicalControls": [
+    {
+      "action": "chronograph-toggle",
+      "bounds": [
+        594,
+        385,
+        76,
+        86
+      ]
+    },
+    {
+      "action": "chronograph-reset",
+      "bounds": [
+        594,
+        691,
+        76,
+        86
+      ]
+    }
+  ]
+}

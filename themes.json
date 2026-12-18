@@ -697,6 +697,74 @@
       },
       "referenceURL": "https://raketa.com/product/raketa-avgvst-0320",
       "section": "exceptional"
+    },
+    {
+      "id": "poljot-961224",
+      "brand": "poljot",
+      "title": "6S21.961224",
+      "hourCycle": 12,
+      "direction": 1,
+      "dialShape": "circle",
+      "specification": "poljot/961224/theme.json",
+      "sourceSpec": "assets/poljot/961224/theme.json",
+      "referenceTime": "10:09:25",
+      "referenceAngles": {
+        "hour": 304.708333,
+        "minute": 56.5,
+        "second": 150
+      },
+      "referenceURL": "https://poljot.pro/catalog/poljot/model%2096/naruchnye_chasy_poljot_model%2096_6s21_961224.html"
+    },
+    {
+      "id": "poljot-961227",
+      "brand": "poljot",
+      "title": "6S21.961227",
+      "hourCycle": 12,
+      "direction": 1,
+      "dialShape": "circle",
+      "specification": "poljot/961227/theme.json",
+      "sourceSpec": "assets/poljot/961227/theme.json",
+      "referenceTime": "10:09:25",
+      "referenceAngles": {
+        "hour": 304.708333,
+        "minute": 56.5,
+        "second": 150
+      },
+      "referenceURL": "https://poljot.pro/catalog/poljot/model%2096/naruchnye_chasy_poljot_model%2096_6s21_961227.html"
+    },
+    {
+      "id": "poljot-961226",
+      "brand": "poljot",
+      "title": "6S21.961226",
+      "hourCycle": 12,
+      "direction": 1,
+      "dialShape": "circle",
+      "specification": "poljot/961226/theme.json",
+      "sourceSpec": "assets/poljot/961226/theme.json",
+      "referenceTime": "10:09:25",
+      "referenceAngles": {
+        "hour": 304.708333,
+        "minute": 56.5,
+        "second": 150
+      },
+      "referenceURL": "https://poljot.pro/catalog/poljot/model%2096/naruchnye_chasy_poljot_model%2096_6s21_961226.html"
+    },
+    {
+      "id": "poljot-291234",
+      "brand": "poljot",
+      "title": "VD55.291234",
+      "hourCycle": 12,
+      "direction": 1,
+      "dialShape": "circle",
+      "specification": "poljot/291234/theme.json",
+      "sourceSpec": "assets/poljot/291234/theme.json",
+      "referenceTime": "10:09:25",
+      "referenceAngles": {
+        "hour": 304.708333,
+        "minute": 56.5,
+        "second": 150
+      },
+      "referenceURL": "https://poljot.pro/catalog/poljot/elbrus/naruchnye_chasy_poljot_model%2029_vd55_291234.html"
     }
   ]
 }

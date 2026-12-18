@@ -77,6 +77,8 @@ struct ChronographReading {
         let period: Double
         switch URL(fileURLWithPath: image).deletingPathExtension().lastPathComponent {
         case "chrono-second": period = 60
+        case "chrono-60": return floor(elapsed.truncatingRemainder(dividingBy: 3600) / 60) * 6
+        case "chrono-tenth": return floor(elapsed.truncatingRemainder(dividingBy: 2) * 10 + 1e-9) * 18
         case "chrono-minute": period = 30 * 60
         case "chrono-hour": period = 12 * 60 * 60
         default: return 0

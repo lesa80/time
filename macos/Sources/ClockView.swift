@@ -70,8 +70,11 @@ final class ClockView: NSView {
             setAccessibilityLabel(L("%@ · %@, %ld-hour dial", L("Vremya"), renderer.theme.localizedTitle, renderer.theme.hourCycle))
             toolTip = L("Drag to move. Right-click for settings. One hour-hand revolution takes %ld hours.", renderer.theme.hourCycle)
         }
-        if renderer.hasChronograph {
+        if renderer.hasChronograph && renderer.theme.brand != "poljot" {
             toolTip = L("Upper pusher: start/pause. Lower pusher: reset. Running seconds are at 9. Right-click → Interaction for all controls.")
+        }
+        if renderer.theme.brand == "poljot" {
+            toolTip = L("Upper pusher: start, pause or resume the chronograph.") + " " + L("Lower pusher: stop and reset the chronograph.")
         }
         if renderer.isChronostop { toolTip = L("Press to start. Press and hold to read; release to reset. Right-click → Interaction for controls.") }
         if renderer.isParking { toolTip = L("Drag the upper crown vertically or scroll to set the alarm disc. Click it to arm or cancel. Right-click → Interaction for reminders.") }

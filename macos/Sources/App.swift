@@ -237,6 +237,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
     func makeThemeMenu() -> NSMenu {
         let menu = NSMenu()
         let raketa = NSMenu(title: L("Raketa"))
+        let poljot = NSMenu(title: "POLJOT")
+        poljot.autoenablesItems = false
         let icons = NSMenu(title: L("Legendary models"))
         menu.autoenablesItems = false
         raketa.autoenablesItems = false
@@ -245,7 +247,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
             let item = NSMenuItem(title: theme.localizedTitle, action: #selector(selectTheme(_:)), keyEquivalent: "")
             item.representedObject = theme.id
             item.target = self
-            (theme.isRaketa ? raketa : theme.isIcon ? icons : menu).addItem(item)
+            switch theme.brand {
+            case "poljot": poljot.addItem(item)
+            case "raketa": raketa.addItem(item)
+            case "icons": icons.addItem(item)
+            default: menu.addItem(item)
+            }
         }
         if !icons.items.isEmpty {
             menu.addItem(.separator())
@@ -261,6 +268,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
             image?.isTemplate = false
             group.image = image
             group.submenu = raketa
+            menu.addItem(group)
+        }
+        if !poljot.items.isEmpty {
+            menu.addItem(.separator())
+            let group = NSMenuItem(title: "POLJOT", action: nil, keyEquivalent: "")
+            group.submenu = poljot
             menu.addItem(group)
         }
         return menu
@@ -387,6 +400,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
             (renderer.hasChronograph && chronograph.isRunning) || (renderer.isChronostop && chronostop.isRunning),
             hasSeconds: renderer.hasSeconds || (renderer.isChronostop && chronostop.isRunning), reduceMotion: NSWorkspace.shared.accessibilityDisplayShouldReduceMotion,
             lowPower: ProcessInfo.processInfo.isLowPowerModeEnabled)
+        if renderer.theme.id == "poljot-291234" && chronograph.isRunning {
+            interval = min(interval, 0.05)
+        }
         if renderer.isGShock && gshock.needsFastRefresh {
             interval = gshock.isEditing ? 0.25 :
                 (ProcessInfo.processInfo.isLowPowerModeEnabled || NSWorkspace.shared.accessibilityDisplayShouldReduceMotion ? 0.1 : 1.0 / 60)

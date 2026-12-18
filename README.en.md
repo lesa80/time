@@ -2,11 +2,11 @@
 
 [Русский](README.md) · [English](README.en.md)
 
-**Время (Vremya) 2.9.3** is a desktop clock with an always-on-top mode. Its 41 themes include four Minimalism variants, 22 Raketa models, and 15 variants in Legendary models. The app displays your Mac's local time, works offline, and remembers your settings.
+**Время (Vremya) 2.10.0** is a desktop clock with an always-on-top mode. Its 45 themes include four Minimalism variants, 22 Raketa models, four POLJOT models, and 15 variants in Legendary models. The app displays your Mac's local time, works offline, and remembers your settings.
 
-Version 2.9.3 adds **Theme → Raketa → World Time 0343**. The city ring turns in either direction in one-hour steps (15°) while the hands keep local time.
+Open **Theme → POLJOT** to try four new chronographs. You can also install this release from Terminal.
 
-**[Download Vremya for macOS](https://github.com/lesa80/time/releases/download/v2.9.3/Vremya-2.9.3-macOS-universal.zip)** · [Release 2.9.3](https://github.com/lesa80/time/releases/tag/v2.9.3) · [SHA-256](https://github.com/lesa80/time/releases/download/v2.9.3/SHA256SUMS) · [All releases](https://github.com/lesa80/time/releases)
+**[Download Vremya for macOS](https://github.com/lesa80/time/releases/download/v2.10.0/Vremya-2.10.0-macOS-universal.zip)** · [Release 2.10.0](https://github.com/lesa80/time/releases/tag/v2.10.0) · [SHA-256](https://github.com/lesa80/time/releases/download/v2.10.0/SHA256SUMS) · [All releases](https://github.com/lesa80/time/releases)
 
 Requires **macOS 13 or later**. One universal archive for Apple Silicon and Intel. The current release is a test build with an ad-hoc signature and no Apple notarization. [Compatibility details](docs/RELEASE_NOTES.md) (in Russian).
 
@@ -22,7 +22,7 @@ Requires **macOS 13 or later**. One universal archive for Apple Silicon and Inte
 - Drag to reposition, keep the clock above other windows, or lock its position and let clicks pass through.
 - Five sizes: 180, 240, 280, 360, and 466 points.
 - Smooth seconds hand with an option to hide it.
-- Speedmaster and Navitimer chronographs with start, pause, resume, and reset using case pushers or the Interaction menu.
+- Speedmaster, Navitimer and POLJOT chronographs with start, pause, resume, and reset using case pushers or the Interaction menu.
 - Automatic preservation of chronograph and stopwatch start times and states across relaunches.
 - G-Shock alarm, countdown with auto-repeat, stopwatch with splits, backlight, and case-button controls.
 - Short G-Shock button beeps with an option to turn them off.
@@ -31,7 +31,7 @@ Requires **macOS 13 or later**. One universal archive for Apple Silicon and Inte
 - Theme, size, position, and display settings saved between launches.
 - Help, the watch collection, and project information in the About window.
 
-The default theme is **Minimalism 24 — Dark**. All four Minimalism variants appear in the main theme list. Manufacturer models are under **Theme → Raketa** and **Theme → Legendary models**.
+The default theme is **Minimalism 24 — Dark**. All four Minimalism variants appear in the main theme list. Manufacturer models are under **Theme → POLJOT**, **Theme → Raketa** and **Theme → Legendary models**.
 
 ## Saved chronographs and stopwatches
 
@@ -42,7 +42,7 @@ Speedmaster, Navitimer, Chronostop, and the G-Shock stopwatch automatically save
 - Reset clears the saved measurement; an earlier running session will not return after relaunch.
 - G-Shock also restores its split reading and selected Stopwatch mode. A Chronostop reading held through the menu remains paused.
 
-Speedmaster and Navitimer share one chronograph, so switching between them keeps the same measurement. Chronostop and G-Shock stopwatches run independently. Version 2.9.2 also restores the G-Shock countdown after relaunch.
+Speedmaster, Navitimer and POLJOT share one chronograph, so switching between them keeps the same measurement. Chronostop and G-Shock stopwatches run independently. Version 2.9.2 also restores the G-Shock countdown after relaunch.
 
 ### G-Shock countdown · version 2.9.2
 
@@ -53,6 +53,16 @@ If the countdown expires while the app is closed, it sounds once on the next lau
 ## Manufacturer models
 
 Rolex, Omega, Cartier, Audemars Piguet, and Casio are under **Theme → Legendary models**. Raketa models are under **Theme → Raketa**. Official manufacturer and model links are listed below; feature descriptions refer to the app.
+
+### POLJOT
+
+[6S21.961224](https://poljot.pro/catalog/poljot/model%2096/naruchnye_chasy_poljot_model%2096_6s21_961224.html) · [6S21.961227](https://poljot.pro/catalog/poljot/model%2096/naruchnye_chasy_poljot_model%2096_6s21_961227.html) · [6S21.961226](https://poljot.pro/catalog/poljot/model%2096/naruchnye_chasy_poljot_model%2096_6s21_961226.html) · [VD55.291234](https://poljot.pro/catalog/poljot/elbrus/naruchnye_chasy_poljot_model%2029_vd55_291234.html)
+
+**Model 96** has a date window and three dial colors, black (961224), teal (961227) and blue (961226). The right subdial shows running seconds. The central chronograph hand measures seconds and the left subdial counts up to 60 minutes.
+
+**Model 29** shows running seconds in the center. The chronograph tracks minutes on the left, seconds below and tenths above.
+
+Use the upper pusher to start, pause or resume and the lower pusher to reset. In dial-only mode use **Interaction**. All four models use the same saved chronograph as Speedmaster and Navitimer.
 
 ### Rolex Submariner / Submariner Date
 
@@ -170,7 +180,17 @@ To read the time elsewhere, line up your city with the current hour mark on the 
 
 ## Installation
 
-1. [Download the ZIP](https://github.com/lesa80/time/releases/download/v2.9.3/Vremya-2.9.3-macOS-universal.zip) and extract it.
+### Terminal
+
+Quit Vremya before updating. The script verifies the archive SHA-256 and app signature, then installs into `~/Applications` or updates the existing copy in `/Applications`. Open the app from Finder.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/lesa80/time/v2.10.0/install.sh -o install-vremya.sh && bash install-vremya.sh
+```
+
+### Manual installation
+
+1. [Download the ZIP](https://github.com/lesa80/time/releases/download/v2.10.0/Vremya-2.10.0-macOS-universal.zip) and extract it.
 2. Move `Время.app` to Applications and open it.
 3. Drag the clock to your preferred position. Right-click the clock or its menu bar icon to open settings.
 
@@ -185,7 +205,7 @@ At launch, the app follows the primary macOS language: Russian, English, German,
 | Action | Result |
 |---|---|
 | Appearance → Bezel and strap | Switch between the dial and the full watch |
-| Speedmaster pushers / Interaction | Start, pause, resume and reset the chronograph |
+| Speedmaster, Navitimer and POLJOT pushers / Interaction | Start, pause, resume and reset the chronograph |
 | G-Shock A/B/C/D buttons / Interaction | Modes, settings, stopwatch, countdown, and backlight |
 | Interaction → G-Shock settings → Button sound | Enable or disable button beeps; the choice is saved |
 | Haptic feedback | Disabled, Generic, Alignment, or Level change; the choice is saved |

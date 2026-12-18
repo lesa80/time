@@ -231,6 +231,7 @@ expect(menu.items.first?.representedObject as? String == "minimalism", "Own them
 let brand = menu.items.first { $0.title == L("Raketa") }!
 expect(brand.image != nil && brand.image?.isTemplate == false, "Brand section must keep the red logo")
 expect(brand.submenu?.items.count == library.catalog.themes.filter(\.isRaketa).count, "All manufacturer themes must be grouped")
+expect(menu.items.first { $0.title == "POLJOT" }?.submenu?.items.count == 4, "POLJOT collection")
 let icons = menu.items.first { $0.title == L("Legendary models") }!
 expect(icons.submenu?.items.count == 15, "All legendary models and color variants must be grouped")
 

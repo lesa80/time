@@ -3,7 +3,7 @@ const catalog=JSON.parse(fs.readFileSync(new URL('../themes.json',import.meta.ur
 const official=JSON.parse(fs.readFileSync(new URL('../reference/catalog/index.json',import.meta.url)));
 const specFor=t=>JSON.parse(fs.readFileSync(new URL(`../${t.sourceSpec}`,import.meta.url)));
 test('every current official catalog variant is represented, including sold-out models',()=>{
- assert.equal(catalog.themes.length,official.items.length+4+15);
+ assert.equal(catalog.themes.length,official.items.length+4+15+4);
  const urls=new Set(catalog.themes.map(t=>t.referenceURL));for(const item of official.items)assert(urls.has(item.productURL),item.code);
  assert.equal(new Set(catalog.themes.map(t=>t.id)).size,catalog.themes.length);
  assert(!catalog.themes.some(t=>t.id==='polar'),'legacy photo theme removed');
@@ -33,4 +33,18 @@ test('catalog themes ship 2048px dials, transparent cases and a common hand axis
  assert.equal(body.data[(Math.floor(pivot[1])*body.width+Math.floor(pivot[0]))*4+3],0,`${t.id}: fixed source hands must not leak through case`);
  const dial=PNG.sync.read(fs.readFileSync(new URL(`../${s.layers.find(l=>l.image.endsWith('/dial.png')).image}`,import.meta.url)));assert.deepEqual([dial.width,dial.height],[2048,2048]);
  }
+});
+test('POLJOT pairs each movement with its running seconds, counters and pushers', () => {
+  const watches = catalog.themes.filter(t => t.brand === 'poljot');
+  assert.equal(watches.length, 4);
+  for (const theme of watches) {
+    const spec = specFor(theme);
+    const vd55 = theme.id === 'poljot-291234';
+    const pivot = name => spec.layers.find(l => l.image.endsWith('/' + name + '.png')).handResPosition;
+    assert.deepEqual(pivot('hour'), pivot(vd55 ? 'second' : 'chrono-second'));
+    assert.notDeepEqual(pivot('hour'), pivot(vd55 ? 'chrono-second' : 'second'));
+    assert.equal(spec.layers.some(l => l.field === 'date'), !vd55);
+    assert.equal(spec.layers.some(l => l.image.endsWith('/chrono-tenth.png')), vd55);
+    assert.deepEqual(spec.mechanicalControls.map(c => c.action), ['chronograph-toggle', 'chronograph-reset']);
+  }
 });

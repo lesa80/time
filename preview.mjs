@@ -96,7 +96,7 @@ function selectTheme(id) {
   themeSelect.value = theme.id;
   document.getElementById('theme-name').textContent = theme.title;
   document.getElementById('theme-label').textContent = `${theme.title} · РАСТР ${theme.spec.rasterResolution.join(" × ")}`;
-  document.getElementById('theme-description').textContent = `${theme.hourCycle}-часовой циферблат${theme.direction === -1 ? ' · обратный ход стрелок' : ''}. ${theme.brand === 'icons' ? 'Легендарные модели: растровые корпус и ремешок, местное время.' : theme.brand === 'raketa' ? 'Корпус и ремешок из референса.' : 'Однотонный фон с тонким контуром, крупные цифры, прямые стрелки. Собственный корпус и матовый ремешок.'}`;
+  document.getElementById('theme-description').textContent = `${theme.hourCycle}-часовой циферблат${theme.direction === -1 ? ' · обратный ход стрелок' : ''}. ${theme.brand === 'icons' ? 'Легендарные модели: растровые корпус и ремешок, местное время.' : theme.brand === 'raketa' || theme.brand === 'poljot' ? 'Корпус и ремешок из референса.' : 'Однотонный фон с тонким контуром, крупные цифры, прямые стрелки. Собственный корпус и матовый ремешок.'}`;
   document.getElementById('clock-note').textContent = theme.spec.interactionProfile === 'pulsar' ? 'Локальное превью · Pulsar P1, 12-часовой LED-дисплей' : theme.spec.displayMode === 'digital' ? 'Локальное превью · цифровые часы, местное время и дата' : `Локальное превью · полный оборот часовой стрелки за ${theme.hourCycle} часов`;
   layoutTheme();
   render();
@@ -258,6 +258,8 @@ const raketaGroup = document.createElement('optgroup');
 raketaGroup.label = 'Ракета';
 const iconsGroup = document.createElement('optgroup');
 iconsGroup.label = 'Легендарные модели';
+const poljotGroup = document.createElement('optgroup');
+poljotGroup.label = 'POLJOT';
 const ownOptions = [];
 for (const item of themeDefinitions.themes) {
   const option = document.createElement('option');
@@ -265,9 +267,10 @@ for (const item of themeDefinitions.themes) {
   option.textContent = item.title;
   if (item.brand === 'raketa') raketaGroup.append(option);
   else if (item.brand === 'icons') iconsGroup.append(option);
+  else if (item.brand === 'poljot') poljotGroup.append(option);
   else ownOptions.push(option);
 }
-themeSelect.replaceChildren(...ownOptions, iconsGroup, raketaGroup);
+themeSelect.replaceChildren(...ownOptions, iconsGroup, raketaGroup, poljotGroup);
 let savedTheme;
 try { savedTheme = localStorage.getItem('raketa.theme'); } catch { /* File previews may restrict storage. */ }
 selectTheme(savedTheme ?? themeDefinitions.defaultTheme);

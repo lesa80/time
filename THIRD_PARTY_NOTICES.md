@@ -48,3 +48,12 @@ Tank подготовлен по описанию модели без входн
 Добавлен Hamilton Pulsar P1 (1972). Источники: [Hamilton / Swatch Group](https://www.swatchgroup.com/en/services/archive/2020/hamilton-psr), [American Watch Museum](https://americanwatchmuseum.org/catalog/pulsar-p1-time-computer/). Графика и обозначения этой модели также исключены из MIT.
 
 Темы версии 2.9.0: [Jaeger-LeCoultre Memovox Parking E858, 1958](https://www.jaeger-lecoultre.com/us-en/watches/collectibles/qve85801), [Omega Chronostop 145.009](https://shop.hodinkee.com/products/2578-omega-chronostop-w-paper), [Breitling Navitimer Ref. 806, дизайн 1959 года](https://www.breitling.com/fi-en/watches/navitimer/navitimer-ref-806-1959-re-edition/AB0910371B1X1/). Для Navitimer использовано официальное изображение точного переиздания 1959 Re-Edition; логарифмические шкалы построены заново по [инструкции производителя](https://www.breitling.com/media/document/2/archive-archive-archive-archive-archive-archive-archive-archive-archive-archive-archive-archive-archive-navitimer_slide_rule.pdf). Фотографии, обозначения и дизайн исключены из MIT. Источники и происхождение графики сохранены в `reference/icons/sources.json` и `source/generation.json` соответствующих тем.
+
+## POLJOT
+
+Фотографии корпусов и ремешков, оформление циферблатов и товарные знаки принадлежат соответствующим правообладателям. В `assets/poljot/` сохранены адаптированные растровые слои с реконструированными шкалами и стрелками. Лицензия MIT проекта распространяется на код.
+
+- [6S21.961224](https://poljot.pro/catalog/poljot/model%2096/naruchnye_chasy_poljot_model%2096_6s21_961224.html)
+- [6S21.961227](https://poljot.pro/catalog/poljot/model%2096/naruchnye_chasy_poljot_model%2096_6s21_961227.html)
+- [6S21.961226](https://poljot.pro/catalog/poljot/model%2096/naruchnye_chasy_poljot_model%2096_6s21_961226.html)
+- [VD55.291234](https://poljot.pro/catalog/poljot/elbrus/naruchnye_chasy_poljot_model%2029_vd55_291234.html)

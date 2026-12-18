@@ -38,6 +38,10 @@ struct Localization: Sendable {
     }
 
     private static let themeNames = [
+        "poljot-961224": "6S21.961224",
+        "poljot-961227": "6S21.961227",
+        "poljot-961226": "6S21.961226",
+        "poljot-291234": "VD55.291234",
         "rolex-submariner-date-black": "Rolex Submariner Date · Black · steel · 126610LN",
         "rolex-submariner-date-green": "Rolex Submariner Date · Green · steel · 126610LV",
         "rolex-submariner-date-blue-rolesor": "Rolex Submariner Date · Blue · steel and gold · 126613LB",

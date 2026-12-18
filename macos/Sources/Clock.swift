@@ -97,7 +97,7 @@ struct ThemeCatalog: Decodable {
               themes.contains(where: { $0.id == defaultTheme }),
               themes.allSatisfy({ !$0.id.isEmpty && !$0.title.isEmpty && [12, 24].contains($0.hourCycle) &&
                   [1, -1].contains($0.rotationDirection) && isSafeResourcePath($0.specification) &&
-                  $0.specification.hasSuffix(".json") && [nil, "raketa", "icons"].contains($0.brand) &&
+                  $0.specification.hasSuffix(".json") && [nil, "raketa", "icons", "poljot"].contains($0.brand) &&
                   [nil, "circle", "rectangle"].contains($0.dialShape) }) else {
             throw ModelError.invalid("themes.json")
         }
@@ -193,7 +193,7 @@ struct DialSpecification: Decodable {
                 hasSeenHand = true
             } else if layer.type == "Hand Res" {
                 let name = URL(fileURLWithPath: layer.image).deletingPathExtension().lastPathComponent
-                guard !hasSeenForeground, ["hour", "minute", "second", "chrono-second", "chrono-minute", "chrono-hour", "alarm-disc", "slide-rule", "city-ring"].contains(name), handNames.insert(name).inserted,
+                guard !hasSeenForeground, ["hour", "minute", "second", "chrono-second", "chrono-minute", "chrono-hour", "chrono-60", "chrono-tenth", "alarm-disc", "slide-rule", "city-ring"].contains(name), handNames.insert(name).inserted,
                       point(layer.handResPosition), point(layer.rotatePoint), layer.position == nil else {
                     throw ModelError.invalid(L("hand geometry: %@", layer.image))
                 }
@@ -214,7 +214,8 @@ struct DialSpecification: Decodable {
         } else {
             guard handNames.isSuperset(of: ["hour", "minute"]) else { throw ModelError.invalid(L("missing hands")) }
         }
-        let chronographHands: Set<String> = ["chrono-second", "chrono-minute", "chrono-hour"]
+        let chronographHands: Set<String> = handNames.contains("chrono-60")
+            ? ["chrono-second", "chrono-60", "second"] : ["chrono-second", "chrono-minute", "chrono-hour"]
         guard handNames.contains("city-ring") == (interactionProfile == "world-time"),
               interactionProfile != "world-time" || mechanicalControls != nil else {
             throw ModelError.invalid(L("missing hands"))
